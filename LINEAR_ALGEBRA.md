@@ -4,7 +4,7 @@
 - Matrix multiplication
 - Matrix of a linear map
 - Composition of linear maps
-- Colour transform RGB to luma as a linear map
+- RGB to YIQ colour transform as a linear map
 - Basis and coordinates
 - Orthonormal basis
 - Change of basis
@@ -13,7 +13,7 @@
 - Orthogonal complement
 - Shortest distance to a subspace
 - Gram-Schmidt process
-- Gaussian elimination with partial pivoting
+- Gaussian elimination
 - Inverse of a matrix
 - Determinant as area scale and orientation
 - Scaling and reflection

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { align, areaResize, lumaOf, makeScheme, read, sign, signDelta, workSize } from "../web/signet.js";
+import { align, areaResize, lumaOf, makeScheme, read, sign, signDelta, workSize } from "../app/signet.js";
 
-const fx = JSON.parse(readFileSync(new URL("fixture.json", import.meta.url)));
+const fx = JSON.parse(readFileSync(new URL("cases.json", import.meta.url)));
 const rgba = (b64, h, w) => {
   const raw = Buffer.from(b64, "base64");
   const out = new Uint8ClampedArray(h * w * 4);

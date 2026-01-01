@@ -30,5 +30,5 @@ for _ in range(3):
 frames += [(frame(stolen, "Someone crops it, flips it, shrinks it, posts it", scale=stolen.width / original.width), 2400)]
 frames += [(frame(shot, "Signet still finds it", "60 of 64 bits; a stranger's photo does that 1 time in 27 trillion"), 4200)]
 images, durations = zip(*frames)
-images[0].save("docs/demo.gif", save_all=True, append_images=list(images[1:]), duration=list(durations), loop=0, optimize=True)
-print(Path("docs/demo.gif").stat().st_size)
+images[0].save("media/demo.gif", save_all=True, append_images=list(images[1:]), duration=list(durations), loop=0, optimize=True)
+print(Path("media/demo.gif").stat().st_size)

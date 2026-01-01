@@ -2,7 +2,6 @@ import os
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
-import sys
 from math import comb
 from multiprocessing import Pool
 from pathlib import Path
@@ -10,9 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import gentle, signed_copy
+from shared import gentle, signed_copy
 from signet.image import area_resize, luma, work_size
 from signet.key import BITS, Key
 from signet.mark import PARAMS, Scheme

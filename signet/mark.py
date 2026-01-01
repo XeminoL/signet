@@ -6,7 +6,7 @@ import numpy as np
 from .image import area_resize, linear_resize, luma, work_size
 from .key import BITS, Key
 
-PARAMS = json.loads((Path(__file__).parent.parent / "web" / "params.json").read_text())
+PARAMS = json.loads((Path(__file__).parent.parent / "app" / "params.json").read_text())
 EMPTY = 1.0
 
 

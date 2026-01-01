@@ -4,7 +4,7 @@ import zipfile
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-KODAK = "https://r0k.us/graphics/kodak/kodak/kodim{:02d}.png"
+KODAK = "https://raw.githubusercontent.com/MohamedBakrAli/Kodak-Lossless-True-Color-Image-Suite/master/PhotoCD_PCD0992/{:02d}.png"
 DIV2K = "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip"
 
 

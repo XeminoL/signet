@@ -9,10 +9,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attacks import SUITE
-from common import gentle
+from shared import gentle
 from signet.align import align
 from signet.image import area_resize, luma, work_size
 from signet.mark import PARAMS, Scheme

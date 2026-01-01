@@ -4,19 +4,15 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
 import argparse
 import json
-import sys
 import time
+from multiprocessing import Pool
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from multiprocessing import Pool
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attacks import LIMITS, SUITE
-from common import gentle, signed_copy
+from shared import gentle, signed_copy
 from signet.align import align
 from signet.image import area_resize, luma, work_size
 from signet.mark import PARAMS, Scheme, to_uint8

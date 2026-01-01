@@ -1,21 +1,18 @@
 import base64
 import json
-import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-root = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(root))
-sys.path.insert(0, str(root / "tools"))
 from attacks import crop, jpeg, resize
 from signet.align import align
 from signet.image import area_resize, luma, work_size
 from signet.mark import PARAMS, Scheme, to_uint8
 
+ROOT = Path(__file__).resolve().parent.parent
 SECRET = "correct horse battery staple"
-rgb = cv2.resize(cv2.imread(str(root / "data" / "kodak" / "kodim23.png")), (384, 256), interpolation=cv2.INTER_AREA)[..., ::-1]
+rgb = cv2.resize(cv2.imread(str(ROOT / "data" / "kodak" / "kodim23.png")), (384, 256), interpolation=cv2.INTER_AREA)[..., ::-1]
 pick = np.random.default_rng(0).choice(rgb.shape[0] * rgb.shape[1], 400, replace=False)
 b64 = lambda a: base64.b64encode(np.ascontiguousarray(a, np.uint8).tobytes()).decode()
 
@@ -44,6 +41,6 @@ for work in (PARAMS["work"], 256):
         "tiles": tiles,
         "warped": y.ravel()[pick[pick < y.size]].tolist(),
     })
-fixture = {"secret": SECRET, "h": rgb.shape[0], "w": rgb.shape[1], "rgb": b64(rgb), "pick": pick.tolist(), "cases": cases}
-(root / "tests" / "fixture.json").write_text(json.dumps(fixture))
+bundle = {"secret": SECRET, "h": rgb.shape[0], "w": rgb.shape[1], "rgb": b64(rgb), "pick": pick.tolist(), "cases": cases}
+(ROOT / "test" / "cases.json").write_text(json.dumps(bundle))
 print([(c["params"]["work"], c["k"], c["tiles"], round(c["corr"], 4)) for c in cases])
