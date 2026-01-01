@@ -1,0 +1,22 @@
+# Linear algebra used
+
+- Vectors in Rⁿ
+- Matrix multiplication
+- Matrix of a linear map
+- Composition of linear maps
+- Colour transform RGB to luma as a linear map
+- Basis and coordinates
+- Orthonormal basis
+- Change of basis
+- Inner product, norm and angle
+- Orthogonal projection onto a subspace
+- Orthogonal complement
+- Shortest distance to a subspace
+- Gram-Schmidt process
+- Gaussian elimination with partial pivoting
+- Inverse of a matrix
+- Determinant as area scale and orientation
+- Scaling and reflection
+- Affine maps in homogeneous coordinates
+- Least squares and the normal equations
+- Condition number and κ(AᵀA) = κ(A)²

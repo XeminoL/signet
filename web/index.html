@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signet</title>
+<meta name="description" content="Put an invisible signature in your photos and find it again after they are cropped, shrunk or recompressed.">
+<link rel="icon" href="seal.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  <h1><img src="seal.svg" alt="">Signet</h1>
+  <p>Hide your signature inside your photos. If one turns up somewhere, cropped, shrunk or squeezed through an app, Signet can still find it.</p>
+  <label class="secret">
+    <span>Your secret phrase</span>
+    <input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="anything only you know">
+  </label>
+  <label class="remember"><input id="remember" type="checkbox"> remember it on this computer</label>
+</div>
+<div class="halves">
+  <section id="signSide">
+    <h2>Sign</h2>
+    <label class="drop" id="signDrop">
+      <input id="toSign" type="file" accept="image/*" multiple hidden>
+      <b>Choose photos</b> or drop them here
+    </label>
+    <ol id="signed"></ol>
+  </section>
+  <section id="checkSide">
+    <h2>Check</h2>
+    <div class="pair">
+      <label class="drop small" id="foundDrop">
+        <input id="found" type="file" accept="image/*" hidden>
+        <b>The photo you found</b>
+        <img alt="">
+      </label>
+      <label class="drop small" id="mineDrop">
+        <input id="mine" type="file" accept="image/*" hidden>
+        <b>Your copy of it</b>
+        <img alt="">
+      </label>
+    </div>
+    <div id="answer" hidden>
+      <p id="verdict"></p>
+      <p id="detail"></p>
+      <div class="evidence">
+        <canvas id="where"></canvas>
+        <figure><div id="bits"></div><figcaption>The 64 bits of your signature, read back. Red ones came out wrong.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+<p id="status">Getting ready...</p>
+<p class="foot">Everything happens on this computer. Your photos and your phrase are never sent anywhere.</p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

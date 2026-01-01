@@ -1,6 +1,7 @@
 export const BITS = 64;
 export const LIMIT = 1e-6;
 export const MIN_CORR = 0.5;
+const EMPTY = 1;
 const THUMB = 128;
 const SCALES = Array.from({ length: 54 }, (_, i) => 0.97 ** i);
 const LEVELS = [[4, 1], [2, 1], [1, 2]];
@@ -250,7 +251,8 @@ export function scores(scheme, y, valid) {
           for (let j = 0; j < t && ok; j++) ok = valid[(ty + i) * y.w + tx + j] === 1;
         if (!ok) continue;
       }
-      const [r] = project(scheme, tileCoefficients(scheme, y, ty, tx, buf, tmp));
+      const [r, norm] = project(scheme, tileCoefficients(scheme, y, ty, tx, buf, tmp));
+      if (norm < EMPTY) continue;
       for (let k = 0; k < BITS; k++) score[k] -= Math.cos(2 * Math.PI * (r[k] / delta - scheme.key.dither[k]));
       tiles++;
     }
@@ -464,15 +466,21 @@ export function align(ref, sus) {
   }
   for (const [scale, stride] of LEVELS) a = refine(ref, sus, a, scale, stride);
   const [y, valid] = sample(sus, a, ref.h, ref.w);
-  return { y, valid, a, corr };
+  const det = a[0][0] * a[1][1] - a[0][1] * a[1][0];
+  const corners = [[0, 0], [sus.w, 0], [sus.w, sus.h], [0, sus.h]].map(([px, py]) => {
+    const dx = px - a[0][2], dy = py - a[1][2];
+    return [(a[1][1] * dx - a[0][1] * dy) / det, (-a[1][0] * dx + a[0][0] * dy) / det];
+  });
+  return { y, valid, a, corr, corners };
 }
 
 export function check(scheme, refRgba, rh, rw, susRgba, sh, sw) {
   const ref = lumaOf(refRgba, rh, rw);
   const work = areaResize(ref, ...workSize(rh, rw, scheme.p.work));
-  const { y, valid, a, corr } = align(work, lumaOf(susRgba, sh, sw));
-  const { k, tiles } = read(scheme, y, valid);
+  const { y, valid, corr, corners } = align(work, lumaOf(susRgba, sh, sw));
+  const { k, tiles, score } = read(scheme, y, valid);
   const p = chance(k);
   const verdict = corr < MIN_CORR ? "different" : tiles === 0 ? "too-small" : p < LIMIT ? "yours" : "absent";
-  return { verdict, k, chance: p, tiles, corr, a };
+  const bits = Array.from(score, (v, j) => ((v > 0 ? 1 : 0) === scheme.key.code[j] ? 1 : 0));
+  return { verdict, k, chance: p, tiles, corr, bits, corners: corners.map(([x, z]) => [x / work.w, z / work.h]) };
 }

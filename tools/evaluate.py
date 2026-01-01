@@ -3,8 +3,6 @@ import os
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
 import argparse
-import ctypes
-import hashlib
 import json
 import sys
 import time
@@ -18,31 +16,16 @@ from multiprocessing import Pool
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attacks import LIMITS, SUITE
+from common import gentle, signed_copy
 from signet.align import align
 from signet.image import area_resize, luma, work_size
 from signet.mark import PARAMS, Scheme, to_uint8
 from signet.verdict import NEEDED, chance
 
 
-def gentle():
-    if os.name == "nt":
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
-
-
-def signed_copy(f, img):
-    tag = hashlib.sha1(json.dumps(params, sort_keys=True).encode()).hexdigest()[:10]
-    path = Path(args.folder).parent / "signed" / tag / f"{Path(args.folder).name}-{f.stem}.png"
-    if path.exists():
-        return cv2.imread(str(path))[..., ::-1]
-    signed = to_uint8(scheme.sign(img))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(path), signed[..., ::-1])
-    return signed
-
-
 def run(f):
     img = cv2.imread(str(f))[..., ::-1]
-    signed = signed_copy(f, img)
+    signed = signed_copy(scheme, f, img)
     psnr = 10 * np.log10(255 ** 2 / np.mean((signed.astype(float) - img) ** 2))
     if args.psnr_only:
         return psnr, {}

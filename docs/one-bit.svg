@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="760" height="380" fill="#20282d"/>
+<text x="30" y="40" fill="#e9e4da" font-size="20" font-family="Rockwell, Georgia, serif" font-weight="700">How one of the 64 bits gets written</text>
+<line x1="90" y1="300" x2="690" y2="81.6" stroke="#9aa3a8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="470" y="194" fill="#9aa3a8" font-size="14" transform="rotate(-20 470 194)">a secret direction, set by your phrase</text>
+<g stroke="#e9e4da" stroke-width="2">
+<circle cx="146.4" cy="279.5" r="5" fill="#20282d"/>
+<circle cx="193.4" cy="262.4" r="5" fill="#e9e4da"/>
+<circle cx="240.4" cy="245.3" r="5" fill="#20282d"/>
+<circle cx="287.4" cy="228.2" r="5" fill="#e9e4da"/>
+<circle cx="334.4" cy="211.1" r="5" fill="#20282d"/>
+<circle cx="381.4" cy="194.0" r="5" fill="#e9e4da"/>
+<circle cx="428.4" cy="176.9" r="5" fill="#20282d"/>
+<circle cx="475.4" cy="159.8" r="5" fill="#e9e4da"/>
+<circle cx="522.4" cy="142.7" r="5" fill="#20282d"/>
+<circle cx="569.4" cy="125.6" r="5" fill="#e9e4da"/>
+</g>
+<line x1="90" y1="300" x2="400" y2="110" stroke="#e9e4da" stroke-width="3"/>
+<polygon points="400,110 384.6,113.6 391.4,124.7" fill="#e9e4da"/>
+<line x1="400" y1="110" x2="425" y2="178" stroke="#e9e4da" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="90" y1="300" x2="356.4" y2="125.9" stroke="#a8322d" stroke-width="3"/>
+<polygon points="356.4,125.9 340.8,128.9 347.9,139.8" fill="#a8322d"/>
+<line x1="356.4" y1="125.9" x2="381.4" y2="194" stroke="#a8322d" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 396 112 L 362 124.4" stroke="#a8322d" stroke-width="2" fill="none"/>
+<polygon points="358,125.8 368.7,118.6 371.1,125.1" fill="#a8322d"/>
+<text x="410" y="96" fill="#e9e4da" font-size="15">a block of your photo</text>
+<text x="190" y="98" fill="#e8a39e" font-size="15">the signed block</text>
+<text x="190" y="117" fill="#9aa3a8" font-size="13">moved a little, and only along</text>
+<text x="190" y="134" fill="#9aa3a8" font-size="13">the secret direction</text>
+<text x="84" y="322" fill="#9aa3a8" font-size="14">0</text>
+<g font-size="14" fill="#e9e4da">
+<circle cx="40" cy="352" r="5" fill="#20282d" stroke="#e9e4da" stroke-width="2"/>
+<text x="52" y="357">a stop that means 0</text>
+<circle cx="220" cy="352" r="5" fill="#e9e4da" stroke="#e9e4da" stroke-width="2"/>
+<text x="232" y="357">a stop that means 1</text>
+<text x="400" y="357" fill="#9aa3a8">here the bit is 1, so the shadow lands on a filled stop</text>
+</g>
+</svg>

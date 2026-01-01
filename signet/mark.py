@@ -7,6 +7,7 @@ from .image import area_resize, linear_resize, luma, work_size
 from .key import BITS, Key
 
 PARAMS = json.loads((Path(__file__).parent.parent / "web" / "params.json").read_text())
+EMPTY = 1.0
 
 
 def dct_matrix(n):
@@ -79,9 +80,9 @@ class Scheme:
         r, norm = self.project(self.blocks(y))
         vote = -np.cos(2 * np.pi * (r / delta - self.key.dither))
         ny, nx = r.shape[:2]
-        keep = np.ones((ny, nx), bool)
+        keep = norm >= EMPTY
         if valid is not None:
-            keep = valid[:ny * t, :nx * t].reshape(ny, t, nx, t).all(axis=(1, 3))
+            keep &= valid[:ny * t, :nx * t].reshape(ny, t, nx, t).all(axis=(1, 3))
         return vote[keep].sum(0), int(keep.sum())
 
     def read(self, y, valid=None):

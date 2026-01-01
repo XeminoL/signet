@@ -1,0 +1,48 @@
+:root { --ink: #e9e4da; --dim: #9aa3a8; --ground: #20282d; --panel: #283238; --line: #3d4a52; --wax: #a8322d; --ok: #6fae7f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+.top { max-width: 1100px; margin: 0 auto; padding: 28px 24px 8px; }
+h1 { font: 700 40px/1 Rockwell, "Roboto Slab", Georgia, serif; margin: 0 0 10px; display: flex; align-items: center; gap: 12px; }
+h1 img { width: 40px; height: 40px; }
+.top p { margin: 0 0 18px; color: var(--dim); max-width: 640px; }
+.secret { display: flex; flex-direction: column; gap: 4px; max-width: 420px; }
+.secret span { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+.secret input { font: inherit; padding: 9px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 2px; }
+.secret input:focus { outline: 2px solid var(--wax); outline-offset: -1px; }
+.remember { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; color: var(--dim); font-size: 14px; }
+.halves { max-width: 1100px; margin: 18px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+section { padding: 18px 24px 24px 0; }
+#checkSide { padding: 18px 0 24px 24px; border-left: 1px solid var(--line); }
+h2 { font: 700 22px Rockwell, "Roboto Slab", Georgia, serif; margin: 0 0 12px; }
+.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; padding: 14px; border: 1px dashed var(--line); border-radius: 2px; color: var(--dim); text-align: center; cursor: pointer; }
+.drop b { color: var(--ink); font-weight: 600; }
+.drop.over { border-color: var(--wax); background: #2d2a2b; }
+.drop img { max-width: 100%; max-height: 140px; display: none; }
+.drop img[src] { display: block; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.drop.small { min-height: 180px; }
+#signed { list-style: none; margin: 14px 0 0; padding: 0; }
+#signed li { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#signed img { width: 64px; height: 48px; object-fit: cover; }
+#signed .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#signed .when { color: var(--dim); font-size: 13px; }
+#signed a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--wax); text-underline-offset: 3px; }
+#answer { margin-top: 16px; }
+#verdict { font: 700 24px Rockwell, "Roboto Slab", Georgia, serif; margin: 0 0 4px; }
+#verdict.yours { color: var(--ok); }
+#verdict.no { color: #d9a65a; }
+#detail { color: var(--dim); margin: 0 0 12px; }
+.evidence { display: grid; grid-template-columns: 1fr 136px; gap: 14px; align-items: start; }
+#where { width: 100%; background: #192024; }
+#bits { display: grid; grid-template-columns: repeat(8, 15px); gap: 2px; }
+#bits i { width: 15px; height: 15px; background: var(--ok); }
+#bits i.miss { background: var(--wax); }
+figure { margin: 0; }
+figcaption { margin-top: 8px; color: var(--dim); font-size: 12px; line-height: 1.4; }
+#status { max-width: 1100px; margin: 0 auto; padding: 0 24px; color: var(--dim); min-height: 24px; }
+.foot { max-width: 1100px; margin: 10px auto 30px; padding: 0 24px; color: var(--dim); font-size: 13px; }
+@media (max-width: 760px) {
+  .halves { grid-template-columns: 1fr; }
+  section, #checkSide { padding: 18px 0; border-left: 0; }
+  #checkSide { border-top: 1px solid var(--line); }
+}
