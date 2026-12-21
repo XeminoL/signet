@@ -4,7 +4,7 @@ Signs your photos with a signature nobody can see, and finds it again after some
 
 ![](media/demo.gif)
 
-Double-click `signet.cmd` and a page opens in your browser. Type a secret phrase, drop in photos to sign them, or drop in a photo you found next to your own copy to check it. Nothing leaves your computer.
+Double-click `signet.cmd` and a page opens in your browser. Type a secret phrase, drop in photos to sign them, or drop in a photo you found next to your own copy to check it.
 
 ![](media/one-bit.svg)
 
